@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EU Renewable Electricity Growth</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <h1>EU Renewable Electricity Growth</h1>
+          <p class="subtitle">Map-first view of renewable share growth across EU-27 countries.</p>
+        </div>
+        <div class="badge">D3.js</div>
+      </header>
+
+      <section class="controls">
+        <div class="control">
+          <label for="startYear">Start year</label>
+          <input id="startYear" type="range" />
+          <div id="startYearLabel" class="value"></div>
+        </div>
+        <div class="control">
+          <label for="endYear">End year</label>
+          <input id="endYear" type="range" />
+          <div id="endYearLabel" class="value"></div>
+        </div>
+        <div class="control">
+          <label>Growth metric</label>
+          <div class="value">% point change in renewable electricity share</div>
+        </div>
+      </section>
+
+      <section class="content">
+        <div class="map-panel">
+          <div id="map"></div>
+          <div id="legend"></div>
+        </div>
+        <aside class="detail">
+          <h2 id="detailTitle">Select a country</h2>
+          <div id="detailStats" class="stats"></div>
+          <div id="line"></div>
+          <div class="note">
+            Data source: OWID / Ember yearly electricity data. Downloaded as CSV and stored locally.
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <div id="tooltip" class="tooltip" aria-hidden="true"></div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
